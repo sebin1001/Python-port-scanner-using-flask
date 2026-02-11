@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Port Scanner</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        .container { max-width: 500px; margin: auto; }
+        input, button { padding: 8px; margin: 4px 0; width: 100%; }
+        .result { margin-top: 20px; }
+        .open-ports { color: green; }
+        .error { color: red; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Port Scanner</h2>
+        <form method="post">
+            <label>Target IP or Domain:</label>
+            <input type="text" name="target" required>
+            <label>Start Port:</label>
+            <input type="number" name="start_port" value="1" min="1" max="65535">
+            <label>End Port:</label>
+            <input type="number" name="end_port" value="1024" min="1" max="65535">
+            <button type="submit">Scan</button>
+        </form>
+        {% if result %}
+            <div class="result">
+                {% if result.success %}
+                    <div class="open-ports">
+                        <strong>Target IP:</strong> {{ result.ip }}<br>
+                        <strong>Open Ports ({{ result.open_ports|length }}):</strong>
+                        <div>{{ result.open_ports|join(", ") }}</div>
+                    </div>
+                {% else %}
+                    <div class="error">Error: {{ result.error }}</div>
+                {% endif %}
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
